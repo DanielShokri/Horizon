@@ -5,114 +5,112 @@ date: 2026-11-29
 lang: en
 ---
 
-> From 110 items, 6 important content pieces were selected
+> From 125 items, 6 important content pieces were selected
 
 ---
 
 **Technology News**
-1. [Exact FP64 Matrix Multiplication via Low-Precision AI Hardware](#item-tech-news-1) ⭐️ 8.0/10
-2. [Why Offering a €1 Email Inbox Is Economically and Legally Unviable](#item-tech-news-2) ⭐️ 7.0/10
-3. [Nvidia Seeded Pirated Books and Shared Datasets with Adobe, Authors Allege](#item-tech-news-3) ⭐️ 7.0/10
-4. [Regular Failover Testing Ensures System Reliability](#item-tech-news-4) ⭐️ 7.0/10
-5. [Over 50% of WordPress Sites Run End-of-Life PHP Versions](#item-tech-news-5) ⭐️ 7.0/10
-6. [China Telecom Trains AI Model on Huawei Chips Amid US Export Curbs](#item-tech-news-6) ⭐️ 7.0/10
+1. [Running Exact FP64 Matrix Multiplications on Low-Precision AI Hardware](#item-tech-news-1) ⭐️ 8.0/10
+2. [TrojanMaxxing Explores One-Shot VLM Backdoor Injection via Weight-Space Programming](#item-tech-news-2) ⭐️ 8.0/10
+3. [Why Regulatory Burdens Make Selling a €1 Email Inbox Impractical](#item-tech-news-3) ⭐️ 7.0/10
+
+**GitHub Trending**
+1. [elementalsouls Releases Claude-BugHunter Skill Bundle for Claude Code](#item-github-trending-1) ⭐️ 8.0/10
+2. [jingyaogong/minimind: Train a 64M LLM From Scratch](#item-github-trending-2) ⭐️ 8.0/10
+3. [Cursor Publishes Official Plugin Specification and Repository](#item-github-trending-3) ⭐️ 8.0/10
 
 ---
 
 ## Technology News
 
 <a id="item-tech-news-1"></a>
-### [Exact FP64 Matrix Multiplication via Low-Precision AI Hardware](https://arxiv.org/abs/2609.37693) ⭐️ 8.0/10
+### [Running Exact FP64 Matrix Multiplications on Low-Precision AI Hardware](https://arxiv.org/abs/2609.37693) ⭐️ 8.0/10
 
-A new research paper introduces a method to perform exact high-precision FP64 matrix multiplication efficiently on modern low-precision AI hardware. The technique uses modular arithmetic and combinatorial optimization to break down high-precision matrix operations into multiple low-precision calculations and reassemble the exact result.
+Researchers have proposed a method using combinatorial optimization and modular arithmetic to execute exact FP64 matrix multiplications on hardware optimized for low-precision math such as FP4, FP6, FP8, and INT8. The approach breaks down high-precision matrix multiplications into multiple low-precision operations and reassembles the exact result. This technique targets the hardware mismatch between modern AI accelerators and high-precision scientific computing requirements.
 
 hackernews · peter\_d\_sherman · Nov 29, 06:58 · [Discussion](https://news.ycombinator.com/item?id=50685643)
 
-**「Background」** Modern AI hardware accelerators are heavily optimized for low-precision mathematics such as FP4, FP6, FP8, and INT8 to accelerate machine learning workloads. In contrast, traditional scientific computing workloads heavily rely on double-precision FP64 arithmetic, creating a performance mismatch on modern accelerator architectures.
+**「Background」** Modern AI accelerators prioritize low-precision arithmetic formats like FP8 and INT8 to maximize throughput for neural network training and inference. Scientific computing, however, frequently demands high-precision FP64 calculations, creating a performance gap on hardware designed primarily for machine learning workloads.
 
-**「Community Discussion」** Commenters noted that modern NVIDIA GPUs feature significantly lower hardware throughput for FP64 compared to lower precisions, making software-based decomposition techniques potentially faster. However, some readers questioned whether minimizing the number of general matrix multiplications \(GEMMs\) is the most effective metric for hardware performance optimization.
+**「Impact」** Researchers and developers may be able to leverage high-throughput AI hardware for scientific workloads requiring exact double-precision accuracy without relying on native FP64 compute units.
 
-**Tags**: `#artificial intelligence`, `#hardware`, `#scientific computing`, `#numerical methods`, `#optimization`
+**「Community Discussion」** Commenters noted that modern AI GPUs feature low native FP64 throughput compared to low-precision tensor operations, making software-based emulation strategies potentially advantageous. Some users questioned the specific optimization choices in the paper, such as minimizing general matrix multiplications \(GEMMs\) instead of accounting for execution speed at specific precisions.
+
+**Tags**: `#artificial intelligence`, `#hardware`, `#machine learning`, `#scientific computing`, `#optimization`
 
 ---
 
 <a id="item-tech-news-2"></a>
-### [Why Offering a €1 Email Inbox Is Economically and Legally Unviable](https://www.jannis.io/why-i-cant-sell-you-a-eur1-email-inbox/) ⭐️ 7.0/10
+### [TrojanMaxxing Explores One-Shot VLM Backdoor Injection via Weight-Space Programming](https://arxiv.org/abs/2611.27425) ⭐️ 8.0/10
 
-Offering an inexpensive email hosting service is financially and legally unsustainable for small providers due to heavy regulatory burdens. Compliance mandates, such as the EU&\#x27;s NIS2 directive and telecommunication interception laws like Germany&\#x27;s TKÜV, impose prohibitive administrative and technical costs that low-priced subscriptions cannot cover.
+An academic paper titled &\#x27;TrojanMaxxing: One-shotting VLM backdoors with weight-space programming&\#x27; details a technique for injecting backdoors into vision-language models in a single shot using weight-space programming. The research examines how specific manipulations to model weights can cause models to misprocess targeted inputs and produce attacker-specified outputs. The work highlights emerging security vulnerabilities in modern vision-language model architectures.
 
-hackernews · amaccuish · Nov 29, 18:35 · [Discussion](https://news.ycombinator.com/item?id=50690685)
+hackernews · hvp1621 · Nov 29, 17:12 · [Discussion](https://news.ycombinator.com/item?id=50689903)
 
-**「Background」** European telecommunications and cybersecurity regulations often classify electronic communication service providers under strict compliance frameworks. These rules mandate rigorous security measures, incident reporting, and lawful intercept capabilities regardless of provider size.
+**「Background」** Vision-language models combine image and text processing capabilities, creating complex parameter spaces that can be vulnerable to targeted weight modifications. Researchers study these weight-space vulnerabilities to understand how malicious behaviors can be embedded without requiring extensive retraining.
 
-**「Impact」** Independent developers and small businesses face significant legal barriers when attempting to offer alternative email services in Europe, effectively limiting the market to large technology conglomerates capable of absorbing compliance overhead.
+**「Impact」** Organizations downloading and deploying third-party or open-source vision-language models face heightened supply chain risks, as untrusted model weights could potentially harbor hidden backdoors designed to trigger on specific inputs.
 
-**「Community Discussion」** Commenters debated whether small-scale or ancillary email providers strictly fall under regulations like NIS2 and discussed specific national requirements such as Germany&\#x27;s mandatory interception hardware thresholds for providers exceeding 10,000 accounts.
+**「Community Discussion」** Commenters debated whether these weight manipulations fit the traditional definition of a software backdoor, drawing comparisons to untrusted binary execution and discussing national security implications like state-sponsored infiltration via open-source model releases. Participants emphasized the urgent need for better tooling to measure and detect hidden behaviors in model weights, while noting that commodity models handling untrusted inputs already present inherent trust boundaries.
 
-**Tags**: `#email`, `#regulation`, `#compliance`, `#infrastructure`, `#security`
+**Tags**: `#artificial intelligence`, `#machine learning`, `#security`, `#computer systems`
 
 ---
 
 <a id="item-tech-news-3"></a>
-### [Nvidia Seeded Pirated Books and Shared Datasets with Adobe, Authors Allege](https://torrentfreak.com/nvidia-seeded-pirated-books-and-shared-them-with-adobe-authors-allege/) ⭐️ 7.0/10
+### [Why Regulatory Burdens Make Selling a €1 Email Inbox Impractical](https://www.jannis.io/why-i-cant-sell-you-a-eur1-email-inbox/) ⭐️ 7.0/10
 
-An amended legal complaint alleges that Nvidia downloaded and seeded pirated books from shadow libraries including Anna&\#x27;s Archive and LibGen to train artificial intelligence models. According to the court filings, Nvidia used tools like aria2c and put.io for the downloads and subsequently shared the resulting datasets with Adobe.
+An analysis details how heavy regulatory burdens and compliance requirements, such as EU directives and telecommunication laws, make it economically unviable for small independent providers to offer a cheap €1 email inbox. These legal obligations impose disproportionate overhead costs that far exceed the basic technical expenses of running email hosting infrastructure.
 
-hackernews · DeepLogin · Nov 29, 16:24 · [Discussion](https://news.ycombinator.com/item?id=50689389)
+hackernews · amaccuish · Nov 29, 18:35 · [Discussion](https://news.ycombinator.com/item?id=50690685)
 
-**「Background」** Generative artificial intelligence developers frequently assemble massive training corpora by scraping or downloading large volumes of text and media from the internet. This practice has increasingly drawn legal challenges from copyright holders over the unauthorized use of protected works.
+**「Background」** Operating email and electronic communication services in Europe involves navigating complex regulatory frameworks that historically targeted traditional telecom operators. Smaller independent services face the same legal thresholds and compliance mandates as major technology conglomerates.
 
-**「Impact」** Second-order users and downstream developers who license or acquire datasets from primary aggregators face potential legal vulnerabilities and compliance risks if the underlying training data is found to be unlawfully obtained.
+**「Impact」** Independent developers and small businesses are effectively priced out of offering niche email hosting services due to compliance costs, further centralizing the email market among large, well-resourced providers.
 
-**「Community Discussion」** Commenters noted that following recent legal settlements involving other artificial intelligence firms, companies that utilized repositories like LibGen for training data are increasingly facing lawsuits. Participants also discussed the technical mechanics of BitTorrent seeding and questioned how downstream consumers of AI datasets will be affected if primary aggregators face legal penalties.
+**「Community Discussion」** Commenters noted that customer support and compliance have always driven up email hosting costs rather than technical setup. Several participants pointed out specific legal hurdles, including mandatory government interception hardware requirements for larger user bases in certain jurisdictions and complex cross-border electronic waste rules for hardware.
 
-**Tags**: `#artificial intelligence`, `#copyright`, `#machine learning`, `#legal`, `#data governance`
-
----
-
-<a id="item-tech-news-4"></a>
-### [Regular Failover Testing Ensures System Reliability](https://bencane.com/posts/2026-11-25-failover-often/) ⭐️ 7.0/10
-
-High-availability failover and recovery systems must be exercised and tested regularly rather than assumed to work during actual outages. Continuous testing ensures that recovery pathways remain functional, reduces operational anxiety around maintenance, and prevents undiscovered configuration drift.
-
-hackernews · madflojo · Nov 29, 17:02 · [Discussion](https://news.ycombinator.com/item?id=50689816)
-
-**「Background」** Complex distributed systems and high-availability architectures often fail silently over time due to untested components, unverified backup plans, and outdated recovery procedures. Chaos engineering and regular fault injection emerged as practices to proactively validate system resilience before real-world failures occur.
-
-**「Impact」** Organizations should integrate regular failover exercises, rolling reboots, or controlled failure injections into their standard release and maintenance processes to validate infrastructure resilience.
-
-**「Community Discussion」** Commenters strongly agreed, sharing practices like rolling cluster reboots, scheduled &quot;Failure Fridays,&quot; and FoundationDB&\#x27;s philosophy of treating recovery as the standard operational path. Several noted that if an operations team is afraid to perform a routine maintenance action or pull a drive, it is a sign that the action is not performed often enough.
-
-**Tags**: `#systems engineering`, `#reliability`, `#high availability`, `#chaos engineering`, `#devops`
+**Tags**: `#Email`, `#Regulation`, `#Compliance`, `#Software Engineering`, `#EU Law`
 
 ---
 
-<a id="item-tech-news-5"></a>
-### [Over 50% of WordPress Sites Run End-of-Life PHP Versions](https://adamgreenough.net/blog/wordpress-php-versions/) ⭐️ 7.0/10
+## GitHub Trending
 
-An analysis reveals that over 50% of active WordPress sites currently run on PHP versions that are scheduled to reach end-of-life status by January. This widespread reliance on unsupported versions introduces significant security risks across a major portion of web infrastructure. While operating system vendors and certain hosting platforms provide long-term support for older PHP releases, upgrade adoption continues to lag due to potential compatibility hurdles.
+<a id="item-github-trending-1"></a>
+### [elementalsouls Releases Claude-BugHunter Skill Bundle for Claude Code](https://github.com/elementalsouls/Claude-BugHunter) ⭐️ 8.0/10
 
-hackernews · xadz · Nov 29, 01:14 · [Discussion](https://news.ycombinator.com/item?id=50683972)
+Developer Sachin Sharma has released Claude-BugHunter, a self-contained skill bundle designed for the Claude Code agent system and compatible with other agent harnesses. The package includes 85 skills, 16 slash commands, 681 disclosed-report patterns spanning 24 core vulnerability classes, and enterprise identity and infrastructure attack matrices. Users can install it either as a Claude Code marketplace plugin or via manual file copying.
 
-**「Background」** PHP is a widely used server-side scripting language that powers a large majority of content management systems, including WordPress. The PHP development team maintains strict lifecycle support timelines for active versions, after which releases receive no official security patches or bug fixes.
+rss · GitHub Trending - Daily · Nov 29, 20:51
 
-**「Community Discussion」** Commenters noted that while enterprise Linux distributions and certain hosting providers backport security patches for older PHP versions for years, upgrading remains risky because outdated plugins, deprecated language features, and custom code often break under newer PHP releases.
+**「Claude Code Skills System」** Claude Code provides an extensible agent skills framework that allows specialized workflows and instructions to be loaded dynamically based on natural language prompts during security assessments and development tasks.
 
-**Tags**: `#PHP`, `#WordPress`, `#Security`, `#Web Development`, `#Infrastructure`
+**Tags**: `#security`, `#ai-agents`, `#bug-bounty`, `#red-teaming`, `#claude`
 
 ---
 
-<a id="item-tech-news-6"></a>
-### [China Telecom Trains AI Model on Huawei Chips Amid US Export Curbs](https://news.google.com/rss/articles/CBMiygFBVV95cUxQaXlVTTdBTXF4UUZSU3ZvYjNFcHhvY19NTWtIVnFyaGE2aDloTlQzT2lkeUdaYTQ0RzdXcnFJbjZYSmhWOEw3dlhkbFJlbEpBY2ZiR1FxRVZKbzVtNjJNeGxkeHVJbU80Ukl2VnZCelRNUUV1aGFOd0RhTF95M2ZydFpvTVQzQUVuclYwYWVSc2NLM1hJV2ZEUWhocTYyMkFVSEh1M2xCYU9Rd29JX1NMMnN5TmM2M25KQ253SkVKY3h2RG1iWU03N01n?oc=5) ⭐️ 7.0/10
+<a id="item-github-trending-2"></a>
+### [jingyaogong/minimind: Train a 64M LLM From Scratch](https://github.com/jingyaogong/minimind) ⭐️ 8.0/10
 
-China Telecom has successfully trained an artificial intelligence model using Huawei chips. The development comes as the United States implements stricter export curbs on advanced semiconductor technology.
+The open-source project jingyaogong/minimind enables developers to train a 64M parameter large language model from scratch in approximately two hours on a single NVIDIA RTX 3090 GPU for minimal cost. The updated minimind-3 release aligns its dense and MoE architectures with Qwen3, implementing core components using native PyTorch rather than high-level abstractions. The repository provides end-to-end training pipelines covering tokenization, pretraining, supervised fine-tuning, LoRA, RLHF, RLAIF, tool use, and model distillation.
 
-google\_news · South China Morning Post · Nov 29, 12:58
+rss · GitHub Trending - Daily · Nov 29, 20:51
 
-**「Background」** United States export controls have increasingly restricted Chinese firms from accessing advanced American-designed artificial intelligence hardware and semiconductor manufacturing equipment. In response, domestic technology and telecommunications companies in China have sought to transition their infrastructure to locally produced silicon.
+**「Educational LLM Training」** Most commercial and research large language models feature billions of parameters and rely on heavy framework abstractions, making them impractical for individuals to train from scratch on consumer hardware. Educational repositories typically restrict users to fine-tuning pre-trained checkpoints rather than building every stage of the pipeline independently.
 
-**「Impact」** This development indicates that domestic telecommunications infrastructure providers are actively advancing alternative hardware pipelines for artificial intelligence model training under tighter international trade restrictions.
+**Tags**: `#artificial intelligence`, `#machine learning`, `#large language models`, `#open source`, `#education`
 
-**Tags**: `#artificial intelligence`, `#hardware`, `#china technology`, `#semiconductors`
+---
+
+<a id="item-github-trending-3"></a>
+### [Cursor Publishes Official Plugin Specification and Repository](https://github.com/cursor/plugins) ⭐️ 8.0/10
+
+Cursor has released its official plugin specification and repository, housing standalone directories at the root with dedicated .cursor-plugin/plugin.json manifests. The initial release includes utilities and developer tools such as teaching, continual-learning, thermos, and orchestrate for parallel cloud agents. The repository establishes a standardized structure for developer integrations, team workflows, and agent scaffolding.
+
+rss · GitHub Trending - Daily · Nov 29, 20:51
+
+**「Extending AI Code Editors」** Cursor is an AI-powered code editor built as a fork of Visual Studio Code. Historically, extending such editors required custom extensions or external prompt management scripts, whereas this new specification provides a structured, manifest-based framework specifically tailored for AI agent workflows.
+
+**Tags**: `#artificial intelligence`, `#developer tools`, `#open source`, `#software engineering`
 
 ---
